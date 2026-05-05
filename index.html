@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kiểm Tra Thứ Hạng Từ Khóa</title>
+  <meta name="description" content="Công cụ kiểm tra thứ hạng từ khóa trên Google, Bing theo vị trí địa lý, có lưu lịch sử và so sánh thay đổi."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div class="bg-animated"></div>
+
+<header>
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="url(#lg)"/><path d="M8 22L13 12L18 18L22 10" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+    <span>RankChecker <span class="badge">PRO</span></span>
+  </div>
+  <nav><a href="#tool">Công cụ</a><a href="#tab-folders">Folders</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>🔍 Kiểm Tra Thứ Hạng Từ Khóa</h1>
+    <p>Kiểm tra vị trí từ khóa trên Google &amp; Bing — lưu lịch sử &amp; so sánh thay đổi qua từng lần chạy.</p>
+  </section>
+
+  <section class="tool-card" id="tool">
+    <div class="tabs">
+      <button class="tab active" data-tab="checker">⚙️ Kiểm tra</button>
+      <button class="tab" data-tab="folders">📁 Folders</button>
+      <button class="tab" data-tab="settings">🔑 API</button>
+      <button class="tab" data-tab="guide">📖 Hướng dẫn</button>
+    </div>
+
+    <!-- ===== TAB: CHECKER ===== -->
+    <div class="tab-content active" id="tab-checker">
+
+      <!-- Active folder banner -->
+      <div id="active-folder-bar" class="active-folder-bar" style="display:none">
+        <span>📁 Folder: <strong id="active-folder-name"></strong></span>
+        <button id="btn-clear-folder" class="btn-xs">✕ Bỏ folder</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>🔑 Từ khóa <span class="hint">(mỗi từ khóa một dòng)</span></label>
+          <textarea id="keywords" rows="5" placeholder="seo website&#10;kiểm tra thứ hạng từ khóa&#10;công cụ seo miễn phí"></textarea>
+        </div>
+        <div class="form-group">
+          <label>🌐 Tên miền cần kiểm tra</label>
+          <input type="text" id="domain" placeholder="example.com"/>
+        </div>
+        <div class="form-group">
+          <label>🔍 Công cụ tìm kiếm</label>
+          <select id="engine">
+            <option value="google">Google</option>
+            <option value="bing">Bing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🌍 Quốc gia</label>
+          <select id="location">
+            <option value="Vietnam">🇻🇳 Việt Nam</option>
+            <option value="United States">🇺🇸 Hoa Kỳ</option>
+            <option value="United Kingdom">🇬🇧 Anh</option>
+            <option value="Australia">🇦🇺 Úc</option>
+            <option value="Canada">🇨🇦 Canada</option>
+            <option value="Singapore">🇸🇬 Singapore</option>
+            <option value="Japan">🇯🇵 Nhật Bản</option>
+            <option value="South Korea">🇰🇷 Hàn Quốc</option>
+            <option value="Germany">🇩🇪 Đức</option>
+            <option value="France">🇫🇷 Pháp</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>🗣️ Ngôn ngữ</label>
+          <select id="language">
+            <option value="vi">Tiếng Việt</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="de">Deutsch</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>📊 Số kết quả kiểm tra</label>
+          <select id="num-results">
+            <option value="10">Top 10</option>
+            <option value="20">Top 20</option>
+            <option value="30">Top 30</option>
+            <option value="50" selected>Top 50</option>
+            <option value="100">Top 100</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>📱 Thiết bị</label>
+          <select id="device">
+            <option value="desktop">🖥️ Desktop</option>
+            <option value="mobile">📱 Mobile</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn-primary" id="btn-check">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Kiểm Tra Ngay
+        </button>
+        <button class="btn-secondary" id="btn-clear">🗑️ Xóa</button>
+        <button class="btn-secondary" id="btn-export" style="display:none">📥 Xuất CSV</button>
+      </div>
+
+      <div id="progress-wrap" style="display:none">
+        <div class="progress-bar-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+        <div class="progress-text" id="progress-text">Đang kiểm tra...</div>
+      </div>
+
+      <div id="results-section" style="display:none">
+        <div class="results-header">
+          <h2>📈 Kết quả thứ hạng</h2>
+          <div class="results-summary" id="results-summary"></div>
+        </div>
+        <div id="compare-notice" class="compare-notice" style="display:none"></div>
+        <div class="table-wrap">
+          <table id="results-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Từ khóa</th>
+                <th>Thứ hạng</th>
+                <th>Thay đổi</th>
+                <th>URL xếp hạng</th>
+                <th>Tiêu đề trang</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: FOLDERS ===== -->
+    <div class="tab-content" id="tab-folders">
+      <div class="folders-header">
+        <div>
+          <h3>📁 Quản lý Folder từ khóa</h3>
+          <p class="folders-desc">Tạo folder để lưu danh sách từ khóa theo dự án. Kết quả mỗi lần chạy được lưu tự động để so sánh thay đổi.</p>
+        </div>
+        <button class="btn-primary" id="btn-new-folder">+ Tạo Folder</button>
+      </div>
+
+      <!-- Create / Edit form -->
+      <div id="folder-form" class="folder-form" style="display:none">
+        <h4 id="folder-form-title">✨ Tạo Folder mới</h4>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Tên folder</label>
+            <input type="text" id="ff-name" placeholder="VD: SEO Blog, Khách hàng A..."/>
+          </div>
+          <div class="form-group">
+            <label>Domain mặc định</label>
+            <input type="text" id="ff-domain" placeholder="example.com"/>
+          </div>
+          <div class="form-group full">
+            <label>Từ khóa <span class="hint">(mỗi từ khóa một dòng)</span></label>
+            <textarea id="ff-keywords" rows="7" placeholder="seo website&#10;kiểm tra thứ hạng&#10;công cụ seo miễn phí..."></textarea>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-primary" id="btn-save-folder">💾 Lưu Folder</button>
+          <button class="btn-secondary" id="btn-cancel-folder">Hủy</button>
+        </div>
+      </div>
+
+      <!-- Folder list -->
+      <div id="folder-list" class="folder-list"></div>
+      <div id="folder-empty" class="folder-empty">
+        <div class="folder-empty-icon">📁</div>
+        <p>Chưa có folder nào</p>
+        <p class="folder-empty-sub">Nhấn <strong>+ Tạo Folder</strong> để bắt đầu quản lý từ khóa theo dự án.</p>
+      </div>
+    </div>
+
+    <!-- ===== TAB: SETTINGS ===== -->
+    <div class="tab-content" id="tab-settings">
+      <div class="settings-section">
+        <h3>🔑 Cài đặt Serper.dev API</h3>
+        <p class="settings-desc">Công cụ sử dụng <a href="https://serper.dev/" target="_blank">Serper.dev API</a> — Google Search API nhanh &amp; rẻ. Đăng ký nhận <strong>2,500 lượt miễn phí</strong>.</p>
+        <div class="form-group">
+          <label>API Key</label>
+          <div class="input-row">
+            <input type="password" id="api-key" placeholder="Dán Serper.dev API key vào đây..."/>
+            <button class="btn-secondary" id="btn-toggle-key">👁️</button>
+            <button class="btn-primary small" id="btn-save-key">Lưu</button>
+          </div>
+          <p class="hint-text">🔒 API key lưu cục bộ trong trình duyệt (localStorage), không gửi đến máy chủ nào khác ngoài serper.dev.</p>
+        </div>
+        <div class="api-steps">
+          <h4>📋 Cách lấy API Key miễn phí:</h4>
+          <ol>
+            <li>Vào <a href="https://serper.dev/" target="_blank">serper.dev</a> → <strong>Get Started for Free</strong></li>
+            <li>Đăng ký bằng Google hoặc email</li>
+            <li>Dashboard → <strong>API Key</strong> → Copy</li>
+            <li>Dán vào ô trên → nhấn <strong>Lưu</strong></li>
+          </ol>
+        </div>
+        <div class="api-info-box">
+          <div class="api-info-item"><span>🎁 Miễn phí</span><span>2,500 lượt/tháng</span></div>
+          <div class="api-info-item"><span>⚡ Tốc độ</span><span>Phản hồi &lt; 1 giây</span></div>
+          <div class="api-info-item"><span>🔍 Hỗ trợ</span><span>Google &amp; Bing</span></div>
+          <div class="api-info-item"><span>💰 Trả phí</span><span>$0.30 / 1,000 lượt</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TAB: GUIDE ===== -->
+    <div class="tab-content" id="tab-guide">
+      <div class="guide-section">
+        <h3>📖 Hướng dẫn sử dụng</h3>
+        <div class="guide-steps">
+          <div class="guide-step"><div class="step-num">1</div><div><strong>Lấy API Key</strong><p>Đăng ký tại serper.dev (miễn phí). Vào tab API → dán key → Lưu.</p></div></div>
+          <div class="guide-step"><div class="step-num">2</div><div><strong>Tạo Folder từ khóa</strong><p>Vào tab Folders → tạo folder với tên, domain và danh sách từ khóa.</p></div></div>
+          <div class="guide-step"><div class="step-num">3</div><div><strong>Tải folder vào Checker</strong><p>Nhấn "Tải lên Checker" trên folder card — từ khóa &amp; domain tự điền.</p></div></div>
+          <div class="guide-step"><div class="step-num">4</div><div><strong>Chạy lần 1</strong><p>Nhấn "Kiểm Tra Ngay". Kết quả tự động lưu làm baseline.</p></div></div>
+          <div class="guide-step"><div class="step-num">5</div><div><strong>Chạy lần 2+ → So sánh</strong><p>Cột "Thay đổi" hiển thị ↑↓ so với lần chạy trước.</p></div></div>
+        </div>
+        <div class="guide-note">
+          <strong>💡 Về so sánh:</strong> Mỗi lần chạy, kết quả được lưu lại. Lần chạy tiếp theo sẽ so sánh với kết quả lần trước đó và hiển thị mức thay đổi thứ hạng (tăng ↑ / giảm ↓ / mới 🆕 / mất 💀).
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><p>Made with ❤️ | RankChecker — Kiểm tra thứ hạng từ khóa SEO</p></footer>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
